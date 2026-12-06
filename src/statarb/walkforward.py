@@ -40,7 +40,8 @@ class WFConfig:
     seed: int = 0  # only used by the random selector
 
     def label(self) -> str:
-        return f"F{self.formation_days}_z{self.rule.z_in:g}_{self.hedge}"
+        sel = self.selector if self.selector != "coint" else self.screen.selection
+        return f"{sel}_F{self.formation_days}_z{self.rule.z_in:g}_{self.hedge}"
 
 
 @dataclass
@@ -245,7 +246,7 @@ def _half_year_end(px: pd.DataFrame, start: pd.Timestamp) -> pd.Timestamp:
 def config_grid(base: WFConfig) -> list[WFConfig]:
     """The 12 pre-registered variants used for the Deflated Sharpe Ratio and PBO."""
     out = []
-    for f in (126, 252):
+    for f in (252, 504):
         for z in (1.5, 2.0, 2.5):
             for h in ("ols", "kalman"):
                 out.append(

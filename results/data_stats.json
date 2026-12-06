@@ -1,0 +1,248 @@
+{
+  "source": "debashis74017/stock-market-data-nifty-100-stocks-15-min-data",
+  "licence": "CC0: Public Domain",
+  "n_symbols": 100,
+  "n_days": 2591,
+  "start": "2015-02-02",
+  "end": "2025-08-06",
+  "symbols_listed_after_start": {
+    "ADANIENSOL": "2015-07-31",
+    "ADANIENT": "2015-06-03",
+    "ADANIGREEN": "2018-06-18",
+    "BAJAJHFL": "2024-09-16",
+    "CGPOWER": "2016-03-15",
+    "DMART": "2017-03-21",
+    "ETERNAL": "2021-07-23",
+    "HAL": "2018-03-28",
+    "HDFCLIFE": "2017-11-17",
+    "HYUNDAI": "2024-10-22",
+    "ICICIGI": "2017-09-27",
+    "ICICIPRULI": "2016-09-29",
+    "INDIGO": "2015-11-10",
+    "IRFC": "2021-01-29",
+    "JIOFIN": "2023-08-21",
+    "LICI": "2022-05-17",
+    "LODHA": "2021-04-19",
+    "LTIM": "2016-07-21",
+    "SBILIFE": "2017-10-03",
+    "SWIGGY": "2024-11-13",
+    "VBL": "2016-11-08"
+  },
+  "missing_cells_after_listing": 52,
+  "jump_events": [
+    {
+      "symbol": "ADANIENT",
+      "date": "2015-06-03",
+      "prev_close": 648.1,
+      "open": 573.3,
+      "close": 111.45,
+      "log_return": -1.7604689456017928
+    },
+    {
+      "symbol": "BEL",
+      "date": "2015-09-11",
+      "prev_close": 34.35,
+      "open": 104.7,
+      "close": 101.55,
+      "log_return": 1.0839492693580355
+    },
+    {
+      "symbol": "BEL",
+      "date": "2015-09-14",
+      "prev_close": 101.55,
+      "open": 34.85,
+      "close": 33.1,
+      "log_return": -1.1210180056433763
+    },
+    {
+      "symbol": "CGPOWER",
+      "date": "2016-03-15",
+      "prev_close": 156.0,
+      "open": 53.0,
+      "close": 44.3,
+      "log_return": -1.2588713301984473
+    },
+    {
+      "symbol": "CGPOWER",
+      "date": "2019-02-13",
+      "prev_close": 33.55,
+      "open": 32.5,
+      "close": 23.05,
+      "log_return": -0.375371093975033
+    },
+    {
+      "symbol": "CHOLAFIN",
+      "date": "2020-03-23",
+      "prev_close": 194.0,
+      "open": 175.0,
+      "close": 136.0,
+      "log_return": -0.35520327332727586
+    },
+    {
+      "symbol": "DIVISLAB",
+      "date": "2015-09-22",
+      "prev_close": 1117.5,
+      "open": 2241.0,
+      "close": 2215.0,
+      "log_return": 0.6841583559915119
+    },
+    {
+      "symbol": "DIVISLAB",
+      "date": "2015-09-23",
+      "prev_close": 2215.0,
+      "open": 1099.0,
+      "close": 1117.05,
+      "log_return": -0.6845611216544718
+    },
+    {
+      "symbol": "HDFCLIFE",
+      "date": "2017-11-17",
+      "prev_close": 10.95,
+      "open": 310.0,
+      "close": 343.9,
+      "log_return": 3.447011461175711
+    },
+    {
+      "symbol": "INDUSINDBK",
+      "date": "2020-03-26",
+      "prev_close": 301.95,
+      "open": 316.35,
+      "close": 440.0,
+      "log_return": 0.37651328615839663
+    },
+    {
+      "symbol": "INFY",
+      "date": "2015-04-24",
+      "prev_close": 530.28,
+      "open": 2136.1,
+      "close": 2136.1,
+      "log_return": 1.3933318465329805
+    },
+    {
+      "symbol": "INFY",
+      "date": "2015-05-14",
+      "prev_close": 2136.1,
+      "open": 489.4,
+      "close": 483.25,
+      "log_return": -1.4862028973751888
+    },
+    {
+      "symbol": "IRFC",
+      "date": "2021-01-29",
+      "prev_close": 795.0,
+      "open": 21.0,
+      "close": 24.8,
+      "log_return": -3.4674984614833955
+    },
+    {
+      "symbol": "MOTHERSON",
+      "date": "2015-07-22",
+      "prev_close": 62.47,
+      "open": 93.57,
+      "close": 92.77,
+      "log_return": 0.39543687015970175
+    },
+    {
+      "symbol": "MOTHERSON",
+      "date": "2015-07-23",
+      "prev_close": 92.77,
+      "open": 62.47,
+      "close": 61.87,
+      "log_return": -0.40508790212228263
+    },
+    {
+      "symbol": "PNB",
+      "date": "2017-10-25",
+      "prev_close": 133.82,
+      "open": 154.43,
+      "close": 200.1,
+      "log_return": 0.4023216282350166
+    },
+    {
+      "symbol": "SBILIFE",
+      "date": "2017-10-03",
+      "prev_close": 13.31,
+      "open": 735.0,
+      "close": 713.3,
+      "log_return": 3.9813864568769723
+    },
+    {
+      "symbol": "ZYDUSLIFE",
+      "date": "2015-10-05",
+      "prev_close": 419.28,
+      "open": 2115.25,
+      "close": 2082.0,
+      "log_return": 1.6025452946810033
+    },
+    {
+      "symbol": "ZYDUSLIFE",
+      "date": "2015-10-06",
+      "prev_close": 2082.0,
+      "open": 418.5,
+      "close": 426.5,
+      "log_return": -1.58547188224318
+    }
+  ],
+  "cleaning_actions": [
+    {
+      "symbol": "ADANIENT",
+      "kind": "truncated_before",
+      "start": "2015-06-03",
+      "end": "2015-06-03"
+    },
+    {
+      "symbol": "BEL",
+      "kind": "masked_blip",
+      "start": "2015-09-11",
+      "end": "2015-09-14"
+    },
+    {
+      "symbol": "CGPOWER",
+      "kind": "truncated_before",
+      "start": "2016-03-15",
+      "end": "2016-03-15"
+    },
+    {
+      "symbol": "DIVISLAB",
+      "kind": "masked_blip",
+      "start": "2015-09-22",
+      "end": "2015-09-23"
+    },
+    {
+      "symbol": "HDFCLIFE",
+      "kind": "truncated_before",
+      "start": "2017-11-17",
+      "end": "2017-11-17"
+    },
+    {
+      "symbol": "INFY",
+      "kind": "masked_blip",
+      "start": "2015-04-24",
+      "end": "2015-05-14"
+    },
+    {
+      "symbol": "IRFC",
+      "kind": "truncated_before",
+      "start": "2021-01-29",
+      "end": "2021-01-29"
+    },
+    {
+      "symbol": "MOTHERSON",
+      "kind": "masked_blip",
+      "start": "2015-07-22",
+      "end": "2015-07-23"
+    },
+    {
+      "symbol": "SBILIFE",
+      "kind": "truncated_before",
+      "start": "2017-10-03",
+      "end": "2017-10-03"
+    },
+    {
+      "symbol": "ZYDUSLIFE",
+      "kind": "masked_blip",
+      "start": "2015-10-05",
+      "end": "2015-10-06"
+    }
+  ]
+}

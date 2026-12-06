@@ -14,13 +14,17 @@ from statarb.multitest import benjamini_hochberg, bh_adjusted
 
 @dataclass(frozen=True)
 class ScreenConfig:
-    min_corr: float = 0.5  # Pearson correlation of daily log returns
+    min_corr: float = 0.3  # Pearson correlation of daily log returns
     min_coverage: float = 0.98  # share of formation days a stock must have a price
     eg_lags: int = 1
     fdr_q: float = 0.05
     min_half_life: float = 2.0
     max_half_life: float = 63.0
     max_pairs: int = 20
+    # "bh": only pairs that survive Benjamini-Hochberg at fdr_q (the disciplined selector).
+    # "raw": any pair with EG p < raw_alpha (the naive selector most tutorials use).
+    selection: str = "bh"
+    raw_alpha: float = 0.05
 
 
 def formation_universe(px: pd.DataFrame, min_coverage: float) -> pd.DataFrame:
@@ -62,7 +66,8 @@ def screen_pairs(logp: pd.DataFrame, cfg: ScreenConfig) -> pd.DataFrame:
 
 
 def select_pairs(logp: pd.DataFrame, screened: pd.DataFrame, cfg: ScreenConfig) -> pd.DataFrame:
-    """Apply BH at q, then OU half-life bounds, then keep the ``max_pairs`` smallest p-values.
+    """Apply BH at q (or raw p < raw_alpha), then OU half-life bounds, then keep the
+    ``max_pairs`` smallest p-values.
 
     A stock may appear in more than one pair (no exclusivity rule; this is stated in the
     pre-registration).
@@ -72,7 +77,8 @@ def select_pairs(logp: pd.DataFrame, screened: pd.DataFrame, cfg: ScreenConfig) 
         return df.assign(q=[], bh=[], half_life=[], ou_mu=[], spread_sd=[], johansen=[])
     df["q"] = bh_adjusted(df["pvalue"].to_numpy())
     df["bh"] = benjamini_hochberg(df["pvalue"].to_numpy(), cfg.fdr_q)
-    sel = df[df["bh"]].copy()
+    keep = df["bh"] if cfg.selection == "bh" else df["pvalue"] < cfg.raw_alpha
+    sel = df[keep].copy()
     hl, mu, sd, jo = [], [], [], []
     for r in sel.itertuples():
         s = logp[r.a].to_numpy() - r.beta * logp[r.b].to_numpy()

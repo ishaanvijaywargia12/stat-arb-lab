@@ -3,6 +3,7 @@ import pandas as pd
 import pytest
 
 from statarb.backtest import CostModel, RuleConfig, signals, simulate_pair
+from statarb.discovery import ScreenConfig
 from statarb.synthetic import panel
 from statarb.walkforward import WFConfig, half_year_starts, run_walkforward
 
@@ -63,7 +64,9 @@ def test_missing_price_forces_exit():
 def _synthetic_wf(n_random, n_pairs, seed, **kw):
     rng = np.random.default_rng(seed)
     px, truth = panel(1000, n_random, n_pairs, rng, start="2015-01-01", **kw)
-    cfg = WFConfig(cost=FREE)
+    # Independent random walks are uncorrelated, so drop the correlation pre-filter to make the
+    # null test bite: every pair goes through Engle-Granger + BH.
+    cfg = WFConfig(cost=FREE, screen=ScreenConfig(min_corr=-1.0))
     return run_walkforward(px, cfg, "2016-01-01", "2018-07-01"), truth
 
 
@@ -79,6 +82,7 @@ def test_pure_random_walk_null_mostly_does_not_trade():
     res, _ = _synthetic_wf(25, 0, seed=1)
     n_pairs = sum(len(w.pairs) for w in res.windows)
     # 300 pairs tested per window x 6 windows; BH should let through almost none.
+    assert all(w.n_candidates == 300 for w in res.windows)
     assert n_pairs <= 3
 
 
