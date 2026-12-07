@@ -91,4 +91,13 @@ equal-weight buy-and-hold for context.
 
 ## Deviations log
 
-*(none yet)*
+1. **2026-12-07, after the holdout run: NaN handling in Holm (reporting only).** The BH strategy
+   made no trades in the holdout, so its PSR is undefined. The first run produced NaN p-values,
+   which `argsort` handled silently. The code now sets an undefined p to 1 (no evidence) before
+   the Holm step, and the PSR and Sharpe-SE functions return NaN instead of warning on constant
+   returns. Effect: the BH row shows p = n/a instead of NaN. The naive selector's Holm-adjusted p
+   is 0.918 both before and after the fix. Every other number is identical between the two runs
+   (the runner is deterministic).
+2. **Not a change, recorded for transparency:** the holdout was run a second time, with the same
+   configuration, to regenerate the files after fix 1. Both runs printed the same headline line
+   (naive Sharpe 0.05 [−0.75, 0.83], DSR 0.246, PBO 0.76).

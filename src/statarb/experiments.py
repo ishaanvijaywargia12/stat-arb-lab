@@ -149,7 +149,11 @@ def run_period(px: pd.DataFrame, index_px: pd.DataFrame, period_name: str, out: 
     blocks = {"naive": _sharpe_block(naive.net), "bh": _sharpe_block(bh.net, seed=1)}
     blocks["naive_gross"] = _sharpe_block(naive.gross, seed=2)
     blocks["corr"] = _sharpe_block(corr.net, seed=3)
-    p = np.array([blocks["naive"]["p_sharpe_gt0"], blocks["bh"]["p_sharpe_gt0"]])
+    # A strategy that never trades has no evidence of edge: its p-value is taken as 1 (this
+    # NaN handling was added after the holdout run; see PREREGISTRATION.md deviations).
+    p = np.nan_to_num(
+        np.array([blocks["naive"]["p_sharpe_gt0"], blocks["bh"]["p_sharpe_gt0"]]), nan=1.0
+    )
     order = np.argsort(p)
     holm = np.empty(2)
     holm[order[0]] = min(1.0, 2 * p[order[0]])

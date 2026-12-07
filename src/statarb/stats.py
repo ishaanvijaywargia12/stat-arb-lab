@@ -33,6 +33,8 @@ def sharpe_se(r: np.ndarray, periods: int = TRADING_DAYS) -> float:
     Per-period: Var(SR) = (1 + SR^2/2 - g3 SR + (g4 - 3)/4 SR^2) / T.
     """
     r = np.asarray(r, dtype=float)
+    if r.std(ddof=1) == 0:
+        return float("nan")  # e.g. a strategy that never traded
     sr = r.mean() / r.std(ddof=1)
     g3 = stats.skew(r)
     g4 = stats.kurtosis(r, fisher=False)
@@ -71,8 +73,13 @@ def bootstrap_ci(
 
 
 def probabilistic_sharpe(r: np.ndarray, sr_benchmark: float = 0.0) -> float:
-    """PSR: P(true per-period SR > benchmark), benchmark given per period (not annualised)."""
+    """PSR: P(true per-period SR > benchmark), benchmark given per period (not annualised).
+
+    Returns NaN for a constant series (no trades), where the question has no answer.
+    """
     r = np.asarray(r, dtype=float)
+    if r.std(ddof=1) == 0:
+        return float("nan")
     sr = r.mean() / r.std(ddof=1)
     g3 = stats.skew(r)
     g4 = stats.kurtosis(r, fisher=False)

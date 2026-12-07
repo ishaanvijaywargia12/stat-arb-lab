@@ -102,3 +102,13 @@ def test_pbo_low_when_one_strategy_is_genuinely_better():
 def test_max_drawdown():
     assert max_drawdown(np.array([0.1, -0.05, -0.1, 0.2])) == pytest.approx(0.15)
     assert max_drawdown(np.array([-0.1, 0.05])) == pytest.approx(0.1)
+
+
+def test_constant_returns_give_nan_not_warnings():
+    import warnings
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert np.isnan(probabilistic_sharpe(np.zeros(100)))
+        assert np.isnan(sharpe_se(np.zeros(100)))
+        assert sharpe(np.zeros(100)) == 0.0

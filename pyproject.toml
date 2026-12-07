@@ -18,7 +18,7 @@ dependencies = [
 
 [project.optional-dependencies]
 fast = ["numba>=0.59"]
-dev = ["pytest>=8", "ruff>=0.5", "hypothesis>=6"]
+dev = ["pytest>=8", "ruff>=0.5", "tabulate>=0.9"]
 
 [project.scripts]
 statarb = "statarb.cli:main"
