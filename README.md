@@ -210,7 +210,7 @@ src/statarb/     package: data, coint, multitest, discovery, backtest, walkforwa
 tests/           48 pytest tests on synthetic data
 scripts/         bench_kalman.py
 results/         REPORT.md, dev/ and holdout/ summaries and CSVs, figures/, power curve, benchmark
-PREREGISTRATION.md, RESUME_NOTES.md, Dockerfile, .github/workflows/ci.yml
+PREREGISTRATION.md, Dockerfile, .github/workflows/ci.yml
 ```
 
 No LICENSE file is included.
