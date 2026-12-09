@@ -4,6 +4,7 @@ A pairs-trading research harness for NSE NIFTY 100 stocks, built to tell real ed
 cointegrated pairs, controls false discoveries, trades them walk-forward with Indian costs, and tests the
 result on a pre-registered holdout. The honest answer: **no edge after costs.**
 
+[![CI](https://github.com/ishaanvijaywargia12/stat-arb-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/ishaanvijaywargia12/stat-arb-lab/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11-blue)
 ![tests](https://img.shields.io/badge/pytest-48%20tests-green)
 ![lint](https://img.shields.io/badge/ruff-clean-lightgrey)
@@ -162,8 +163,8 @@ All tests use synthetic data. What they prove:
   unchanged, `until=` really cuts the data, and the execution lag delays fills by one day.
 - **Accounting:** a hand-computed P&L with lag and costs, forced exits at window end and on missing prices.
 
-A GitHub Actions workflow ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs ruff and pytest; it
-has not run yet because the repository has not been pushed.
+A GitHub Actions workflow ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs ruff and pytest on
+every push and passes on GitHub Actions.
 
 ## Tech stack
 
